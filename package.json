@@ -1,0 +1,111 @@
+{
+  "name": "poc-space-extension",
+  "displayName": "POC Space Extension — Wiki Spaces Agent",
+  "description": "Interfaz de chat (webview) con un custom agent que se conecta vía MCP a GitHub para listar los Copilot Spaces de msanchez-labs (poc-space-extension).",
+  "version": "0.0.1",
+  "publisher": "msanchez-labs",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onView:pocSpaceExtension.chat"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pocSpaceExtension",
+          "title": "Wiki Spaces",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "pocSpaceExtension": [
+        {
+          "type": "webview",
+          "id": "pocSpaceExtension.chat",
+          "name": "Wiki Spaces Agent"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pocSpaceExtension.openChat",
+        "title": "Wiki Spaces: Abrir chat",
+        "category": "Wiki Spaces"
+      },
+      {
+        "command": "pocSpaceExtension.signIn",
+        "title": "Wiki Spaces: Iniciar sesión en GitHub",
+        "category": "Wiki Spaces"
+      },
+      {
+        "command": "pocSpaceExtension.reconnect",
+        "title": "Wiki Spaces: Reconectar / cambiar cuenta de GitHub",
+        "category": "Wiki Spaces"
+      },
+      {
+        "command": "pocSpaceExtension.dumpSpace",
+        "title": "Wiki Spaces: Debug — volcar contenido del space",
+        "category": "Wiki Spaces"
+      },
+      {
+        "command": "pocSpaceExtension.setToken",
+        "title": "Wiki Spaces: Configurar PAT de GitHub (fallback)",
+        "category": "Wiki Spaces"
+      },
+      {
+        "command": "pocSpaceExtension.clearToken",
+        "title": "Wiki Spaces: Borrar PAT guardado",
+        "category": "Wiki Spaces"
+      }
+    ],
+    "configuration": {
+      "title": "POC Space Extension",
+      "properties": {
+        "pocSpaceExtension.targetOwner": {
+          "type": "string",
+          "default": "msanchez-labs",
+          "description": "Owner/organización cuyos Copilot Spaces se consultan por defecto."
+        },
+        "pocSpaceExtension.defaultSpace": {
+          "type": "string",
+          "default": "poc-space-extension",
+          "description": "Space que el agente destaca por defecto."
+        },
+        "pocSpaceExtension.mcpEndpoint": {
+          "type": "string",
+          "default": "https://api.githubcopilot.com/mcp/",
+          "description": "Endpoint del servidor MCP remoto de GitHub."
+        },
+        "pocSpaceExtension.mcpToolsets": {
+          "type": "string",
+          "default": "default,copilot_spaces",
+          "description": "Valor del header X-MCP-Toolsets. Incluye 'default' para habilitar get_file_contents (toolset repos) y poder leer el cuerpo de las fuentes referenciadas por un Space, además de 'copilot_spaces'."
+        },
+        "pocSpaceExtension.modelFamily": {
+          "type": "string",
+          "default": "gpt-4o",
+          "description": "Familia del modelo de Copilot a usar con la Language Model API."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.5.0"
+  }
+}
